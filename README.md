@@ -29,16 +29,17 @@ A temperature widget for Android devices, specifically designed for Amazon Fire 
 ## Configuration
 
 ### Refresh Interval
-Edit `src/main/res/values/config.xml`:
+Edit `app/src/main/res/values/config.xml`:
 ```xml
-<integer name="widget_update_interval_ms">300000</integer> <!-- 5 minutes -->
+<integer name="widget_update_interval_minutes">15</integer>
 ```
+Updates run as periodic WorkManager work, so values below 15 minutes are raised to 15.
 
 ### Widget Dimensions
-Edit `src/main/res/values/config.xml`:
+Edit `app/src/main/res/values/dimens.xml`:
 ```xml
-<dimen name="widget_min_width">640dp</dimen>
-<dimen name="widget_min_height">360dp</dimen>
+<dimen name="widget_min_width">350dp</dimen>
+<dimen name="widget_min_height">140dp</dimen>
 ```
 
 ### Weather API
