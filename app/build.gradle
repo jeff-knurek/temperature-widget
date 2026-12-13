@@ -7,6 +7,9 @@ def pirateWeatherApiKey = (project.findProperty("pirate_weather_api_key") ?: Sys
 // Fallback coordinates used when no device location is available. Unset -> NaN (widget shows an error).
 def defaultLatitude = (project.findProperty("default_latitude") ?: System.getenv("DEFAULT_LATITUDE") ?: "Double.NaN")
 def defaultLongitude = (project.findProperty("default_longitude") ?: System.getenv("DEFAULT_LONGITUDE") ?: "Double.NaN")
+// Display name for the fallback coordinates (the location service can't resolve a name yet).
+def defaultLocationName = (project.findProperty("default_location_name") ?: System.getenv("DEFAULT_LOCATION_NAME") ?: "Default location").toString()
+defaultLocationName = defaultLocationName.replace('\\', '\\\\').replace('"', '\\"')  // escape for the generated Java string literal
 
 android {
     namespace = 'com.tempwidget'
@@ -21,6 +24,7 @@ android {
         buildConfigField "String", "PIRATE_WEATHER_API_KEY", "\"${pirateWeatherApiKey}\""
         buildConfigField "double", "DEFAULT_LATITUDE", "${defaultLatitude}"
         buildConfigField "double", "DEFAULT_LONGITUDE", "${defaultLongitude}"
+        buildConfigField "String", "DEFAULT_LOCATION_NAME", "\"${defaultLocationName}\""
     }
 
     buildFeatures {

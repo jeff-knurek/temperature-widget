@@ -67,7 +67,7 @@ class LocationManager(private val context: Context) {
                         Location(
                             latitude = BuildConfig.DEFAULT_LATITUDE,
                             longitude = BuildConfig.DEFAULT_LONGITUDE,
-                            name = "SE (default)"
+                            name = BuildConfig.DEFAULT_LOCATION_NAME
                         )
                     )
                 }
