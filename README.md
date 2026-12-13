@@ -75,6 +75,10 @@ python3 -m http.server 808
 - `ACCESS_NETWORK_STATE`: For network connectivity checks
 - `WAKE_LOCK`: For reliable background updates
 
+### Target
+
+Updated to target Fire OS 7+ (Android 9)
+
 ## Future Enhancements
 
 - Weather icon display

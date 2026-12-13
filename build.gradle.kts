@@ -7,6 +7,6 @@ buildscript {
 }
 
 plugins {
-    id("com.android.application") version "8.10.1" apply false
-    id("org.jetbrains.kotlin.android") version "1.9.25" apply false
+    // AGP 9 compiles Kotlin itself, so the separate org.jetbrains.kotlin.android plugin is no longer applied
+    id("com.android.application") version "9.2.1" apply false
 }
