@@ -62,9 +62,9 @@ class LocationManager(private val context: Context) {
                     // fallback to default coordinates
                     LocationResult.Success(
                         Location(
-                            latitude = 43.0228,
-                            longitude = -70.9163,
-                            name = "NH (default)"
+                            latitude = 59.32,
+                            longitude = 18.02,
+                            name = "SE (default)"
                         )
                     )
                 }
