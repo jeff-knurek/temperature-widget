@@ -2,6 +2,8 @@ package com.tempwidget.api
 
 import android.content.Context
 import com.tempwidget.R
+import com.tempwidget.data.DayForecast
+import com.tempwidget.data.HourForecast
 import com.tempwidget.data.WeatherData
 import com.tempwidget.data.WeatherResult
 import kotlinx.coroutines.Dispatchers
@@ -12,10 +14,7 @@ import org.json.JSONObject
 import java.util.concurrent.TimeUnit
 import android.util.Log
 import com.tempwidget.BuildConfig
-import java.util.Locale
 import kotlin.math.roundToInt
-import java.util.Date
-import java.text.SimpleDateFormat
 
 /**
  * Pirate-Weather weather API implementation
@@ -70,62 +69,34 @@ class PirateWeatherApi(private val context: Context) : WeatherApi {
             val humidity = current.getDouble("humidity") * 100
             val dewPoint = current.getDouble("dewPoint")
 
+            // Hourly data starts at the current hour, so index n is n hours from now
             val hourly = jsonObject.getJSONObject("hourly").getJSONArray("data")
             var maxRainChanceNext3Hours = 0.0
-            val totalHours = hourly.length().coerceAtMost(5)
-            for (i in 0 until totalHours) {
-                val hourData = hourly.getJSONObject(i)
-                val precipProbability = hourData.optDouble("precipProbability", 0.0)
-                // get Precipitation chance for the first 3 hours, and next day after that
-                if (i < 3) {
-                    maxRainChanceNext3Hours = maxOf(maxRainChanceNext3Hours, precipProbability)
+            for (i in 0 until hourly.length().coerceAtMost(3)) {
+                val precipProbability = hourly.getJSONObject(i).optDouble("precipProbability", 0.0)
+                maxRainChanceNext3Hours = maxOf(maxRainChanceNext3Hours, precipProbability)
+            }
+            val hours = HOUR_OFFSETS.mapNotNull { offset ->
+                hourly.optJSONObject(offset)?.let { hour ->
+                    HourForecast(
+                        time = hour.optLong("time", 0L),
+                        temperatureF = hour.optDouble("temperature", Double.NaN),
+                        precipPct = hour.precipPct(),
+                        icon = hour.optString("icon", "")
+                    )
                 }
             }
 
-            // Parse daily data: skip today (index 0), take next two days (index 1 and 2)
-            var day1HighF = Double.NaN
-            var day1LowF = Double.NaN
-            var day1PrecipPct = -1
-            var day1Icon = ""
-            var day2HighF = Double.NaN
-            var day2LowF = Double.NaN
-            var day2PrecipPct = -1
-            var day2Icon = ""
-            var day1Weekday = ""
-            var day2Weekday = ""
-
-            val daily = jsonObject.optJSONObject("daily")
-            val dailyArray = daily?.optJSONArray("data")
-            if (dailyArray != null) {
-                if (dailyArray.length() > 1) {
-                    val d1 = dailyArray.optJSONObject(1)
-                    if (d1 != null) {
-                        day1HighF = d1.optDouble("temperatureHigh", Double.NaN)
-                        day1LowF = d1.optDouble("temperatureLow", Double.NaN)
-                        val p1 = d1.optDouble("precipProbability", Double.NaN)
-                        day1PrecipPct = if (p1.isNaN()) -1 else (p1 * 100).roundToInt()
-                        day1Icon = d1.optString("icon", "")
-                        val t1 = d1.optLong("time", 0L)
-                        if (t1 > 0L) {
-                            val sdf = SimpleDateFormat("EEEE", Locale.getDefault())
-                            day1Weekday = sdf.format(Date(t1 * 1000L))
-                        }
-                    }
-                }
-                if (dailyArray.length() > 2) {
-                    val d2 = dailyArray.optJSONObject(2)
-                    if (d2 != null) {
-                        day2HighF = d2.optDouble("temperatureHigh", Double.NaN)
-                        day2LowF = d2.optDouble("temperatureLow", Double.NaN)
-                        val p2 = d2.optDouble("precipProbability", Double.NaN)
-                        day2PrecipPct = if (p2.isNaN()) -1 else (p2 * 100).roundToInt()
-                        day2Icon = d2.optString("icon", "")
-                        val t2 = d2.optLong("time", 0L)
-                        if (t2 > 0L) {
-                            val sdf = SimpleDateFormat("EEEE", Locale.getDefault())
-                            day2Weekday = sdf.format(Date(t2 * 1000L))
-                        }
-                    }
+            // Daily data: skip today (index 0), take the next two days
+            val dailyArray = jsonObject.optJSONObject("daily")?.optJSONArray("data")
+            val days = listOf(1, 2).mapNotNull { index ->
+                dailyArray?.optJSONObject(index)?.let { day ->
+                    DayForecast(
+                        highF = day.optDouble("temperatureHigh", Double.NaN),
+                        lowF = day.optDouble("temperatureLow", Double.NaN),
+                        precipPct = day.precipPct(),
+                        icon = day.optString("icon", "")
+                    )
                 }
             }
 
@@ -133,17 +104,9 @@ class PirateWeatherApi(private val context: Context) : WeatherApi {
                 currentTemperature = temperature,
                 humidity = humidity,
                 dewPoint = dewPoint,
-                rainChanceNext3h = (maxRainChanceNext3Hours*100).toInt(),
-                day1HighF = day1HighF,
-                day1LowF = day1LowF,
-                day1PrecipPct = day1PrecipPct,
-                day1Icon = day1Icon,
-                day1Weekday = day1Weekday,
-                day2HighF = day2HighF,
-                day2LowF = day2LowF,
-                day2PrecipPct = day2PrecipPct,
-                day2Icon = day2Icon,
-                day2Weekday = day2Weekday
+                rainChanceNext3h = (maxRainChanceNext3Hours * 100).roundToInt(),
+                hours = hours,
+                days = days
             )
             WeatherResult.Success(weatherData)
         } catch (e: Exception) {
@@ -152,4 +115,14 @@ class PirateWeatherApi(private val context: Context) : WeatherApi {
     }
 
     override fun getServiceName(): String = "Pirate-Weather"
+
+    private fun JSONObject.precipPct(): Int {
+        val p = optDouble("precipProbability", Double.NaN)
+        return if (p.isNaN()) -1 else (p * 100).roundToInt()
+    }
+
+    companion object {
+        /** Hours from now shown in the widget's top row, after the current conditions. */
+        val HOUR_OFFSETS = listOf(2, 4, 8)
+    }
 }

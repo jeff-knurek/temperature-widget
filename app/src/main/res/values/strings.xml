@@ -11,17 +11,16 @@
     <string name="permission_required">Location permission required</string>
 
     <!-- Widget labels -->
+    <string name="header_now">Now</string>
     <string name="header_tomorrow">Tomorrow</string>
     <string name="header_day_after">Day after</string>
-    <string name="icon_tomorrow_description">Tomorrow icon</string>
-    <string name="icon_day_after_description">Day after icon</string>
 
     <!-- Widget placeholders, shown until the first update -->
-    <string name="placeholder_temp_celsius" translatable="false">--°C</string>
-    <string name="placeholder_temp_fahrenheit" translatable="false">--°F</string>
+    <string name="placeholder_temp" translatable="false">--°C</string>
     <string name="placeholder_rain_chance" tools:ignore="TypographyDashes">Rain (3h): --%</string>
     <string name="placeholder_humidity" tools:ignore="TypographyDashes">Humidity: --%</string>
-    <string name="placeholder_dew_point" tools:ignore="TypographyDashes">Dew: --°</string>
+    <string name="placeholder_dew_point" tools:ignore="TypographyDashes">Dew: --°C</string>
+    <string name="placeholder_rain" tools:ignore="TypographyDashes">Rain: --%</string>
     <string name="placeholder_forecast" translatable="false">--</string>
     <string name="placeholder_time" translatable="false">--:--</string>
 </resources>

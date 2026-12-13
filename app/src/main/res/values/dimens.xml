@@ -1,8 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Widget dimensions for Fire 7 tablet -->
-    <!-- 350dp x 140dp is currently 9 x 3 (but says 5x2) -->
-    <!-- want it to be 9 x 6 -->
+    <!-- 350dp x 140dp was 9 x 3 cells in Nova; the three-row layout wants 9 x 6 -->
     <dimen name="widget_min_width">350dp</dimen>
-    <dimen name="widget_min_height">140dp</dimen>
+    <dimen name="widget_min_height">280dp</dimen>
+
+    <!--
+    Sizes below are for a widget of widget_design_width x widget_design_height.
+    WidgetUpdater scales them to the widget's real size.
+    -->
+    <dimen name="widget_design_width">760dp</dimen>
+    <dimen name="widget_design_height">400dp</dimen>
+
+    <dimen name="text_header">13sp</dimen>
+    <dimen name="text_temp_current">64sp</dimen>
+    <dimen name="text_detail">16sp</dimen>
+    <dimen name="text_temp_hour">44sp</dimen>
+    <dimen name="text_temp_day">24sp</dimen>
+    <dimen name="text_rain_day">15sp</dimen>
+    <dimen name="text_date">22sp</dimen>
+    <dimen name="text_location">20sp</dimen>
+    <dimen name="text_updated">12sp</dimen>
+
+    <dimen name="icon_hour">44dp</dimen>
+    <dimen name="icon_day">56dp</dimen>
 </resources>

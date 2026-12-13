@@ -1,189 +1,244 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<!--
+Three rows: now + 2h/4h/8h, tomorrow + day after, then date/location/updated.
+Only RemoteViews-safe views (LinearLayout, FrameLayout, TextView, ImageView).
+Text and icon sizes come from dimens.xml and are rescaled in WidgetUpdater.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_background"
+    android:orientation="vertical"
+    android:paddingStart="20dp"
+    android:paddingTop="16dp"
+    android:paddingEnd="20dp"
+    android:paddingBottom="10dp">
 
+    <!-- Row 1: now, +2h, +4h, +8h -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@drawable/widget_background"
+        android:layout_height="wrap_content"
         android:baselineAligned="false"
-        android:orientation="horizontal"
-        android:padding="16dp">
+        android:orientation="horizontal">
 
-        <!-- Left column: location, C temp, rain/humidity/dew -->
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_weight="4"
-            android:gravity="start"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1.4"
             android:orientation="vertical">
 
             <TextView
-                android:id="@+id/location_name"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginBottom="8dp"
-                android:gravity="center"
-                android:text="@string/loading_location"
-                android:textColor="#CCFFFF"
-                android:textSize="15sp"
-                android:textStyle="bold" />
+                android:id="@+id/header_now"
+                style="@style/WidgetHeader"
+                android:text="@string/header_now" />
 
             <TextView
-                android:id="@+id/temp_celsius"
+                android:id="@+id/temp_current"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="sans-serif-light"
-                android:gravity="center"
-                android:text="@string/placeholder_temp_celsius"
-                android:textColor="#FFFFFF"
-                android:textSize="27sp"
-                android:textStyle="bold" />
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="6dp"
+                android:includeFontPadding="false"
+                android:text="@string/placeholder_temp"
+                android:textColor="@color/widget_text"
+                android:textSize="@dimen/text_temp_current" />
 
             <TextView
                 android:id="@+id/rain_chance"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/placeholder_rain_chance"
-                android:textColor="#CCFFFF"
-                android:textSize="14sp" />
+                style="@style/WidgetDetail"
+                android:text="@string/placeholder_rain_chance" />
 
             <TextView
                 android:id="@+id/humidity"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/placeholder_humidity"
-                android:textColor="#CCFFFF"
-                android:textSize="14sp" />
+                style="@style/WidgetDetail"
+                android:text="@string/placeholder_humidity" />
 
             <TextView
                 android:id="@+id/dew_point"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/placeholder_dew_point"
-                android:textColor="#CCFFFF"
-                android:textSize="14sp" />
-
+                style="@style/WidgetDetail"
+                android:text="@string/placeholder_dew_point" />
         </LinearLayout>
 
-        <!-- Right column: F temp top-right + 2-column layout (Tomorrow / Day after) -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_weight="2"
-            android:orientation="vertical">
+        <LinearLayout style="@style/WidgetHourColumn">
 
             <TextView
-                android:id="@+id/temp_fahrenheit"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="end"
-                android:fontFamily="sans-serif-light"
-                android:gravity="end"
-                android:text="@string/placeholder_temp_fahrenheit"
-                android:textColor="#FFFFFF"
-                android:textSize="32sp"
-                android:textStyle="bold" />
+                android:id="@+id/hour1_time"
+                style="@style/WidgetHeader"
+                android:text="@string/placeholder_time" />
 
-            <!-- Replaced TableLayout with a RemoteViews-safe LinearLayout structure -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:baselineAligned="false"
-                android:orientation="horizontal"
-                android:weightSum="2"
-                android:gravity="end">
+            <TextView
+                android:id="@+id/hour1_temp"
+                style="@style/WidgetHourTemp" />
 
-                <!-- Tomorrow column -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:gravity="end">
+            <ImageView
+                android:id="@+id/hour1_icon"
+                style="@style/WidgetHourIcon"
+                android:contentDescription="@null" />
 
-                    <TextView
-                        android:id="@+id/header_tomorrow"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/header_tomorrow"
-                        android:textStyle="bold"
-                        android:textColor="#CCFFFF"
-                        android:textSize="14sp"
-                        android:gravity="end"
-                        android:textAlignment="viewEnd" />
+            <TextView
+                android:id="@+id/hour1_rain"
+                style="@style/WidgetHourRain" />
+        </LinearLayout>
 
-                    <ImageView
-                        android:id="@+id/icon_tomorrow"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="end"
-                        android:contentDescription="@string/icon_tomorrow_description" />
+        <LinearLayout style="@style/WidgetHourColumn">
 
-                    <TextView
-                        android:id="@+id/tomorrow_content"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/placeholder_forecast"
-                        android:textColor="#FFFFFF"
-                        android:textSize="14sp"
-                        android:gravity="end"
-                        android:textAlignment="viewEnd" />
-                </LinearLayout>
+            <TextView
+                android:id="@+id/hour2_time"
+                style="@style/WidgetHeader"
+                android:text="@string/placeholder_time" />
 
-                <!-- Day after column -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:gravity="end">
+            <TextView
+                android:id="@+id/hour2_temp"
+                style="@style/WidgetHourTemp" />
 
-                    <TextView
-                        android:id="@+id/header_day_after"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/header_day_after"
-                        android:textStyle="bold"
-                        android:textColor="#CCFFFF"
-                        android:textSize="14sp"
-                        android:gravity="end"
-                        android:textAlignment="viewEnd" />
+            <ImageView
+                android:id="@+id/hour2_icon"
+                style="@style/WidgetHourIcon"
+                android:contentDescription="@null" />
 
-                    <ImageView
-                        android:id="@+id/icon_day_after"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="end"
-                        android:contentDescription="@string/icon_day_after_description" />
+            <TextView
+                android:id="@+id/hour2_rain"
+                style="@style/WidgetHourRain" />
+        </LinearLayout>
 
-                    <TextView
-                        android:id="@+id/day_after_content"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/placeholder_forecast"
-                        android:textColor="#FFFFFF"
-                        android:textSize="14sp"
-                        android:gravity="end"
-                        android:textAlignment="viewEnd" />
-                </LinearLayout>
+        <LinearLayout style="@style/WidgetHourColumn">
+
+            <TextView
+                android:id="@+id/hour3_time"
+                style="@style/WidgetHeader"
+                android:text="@string/placeholder_time" />
+
+            <TextView
+                android:id="@+id/hour3_temp"
+                style="@style/WidgetHourTemp" />
+
+            <ImageView
+                android:id="@+id/hour3_icon"
+                style="@style/WidgetHourIcon"
+                android:contentDescription="@null" />
+
+            <TextView
+                android:id="@+id/hour3_rain"
+                style="@style/WidgetHourRain" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Equal gaps between the rows; the divider sits in the middle of the second gap -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        tools:ignore="UselessLeaf" />
+
+    <!-- Row 2: tomorrow, day after -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <LinearLayout style="@style/WidgetDayCell">
+
+            <ImageView
+                android:id="@+id/day1_icon"
+                style="@style/WidgetDayIcon"
+                android:contentDescription="@null" />
+
+            <LinearLayout style="@style/WidgetDayText">
+
+                <TextView
+                    android:id="@+id/header_tomorrow"
+                    style="@style/WidgetHeader"
+                    android:text="@string/header_tomorrow" />
+
+                <TextView
+                    android:id="@+id/day1_temps"
+                    style="@style/WidgetDayTemps" />
+
+                <TextView
+                    android:id="@+id/day1_rain"
+                    style="@style/WidgetDayRain" />
             </LinearLayout>
         </LinearLayout>
 
+        <LinearLayout style="@style/WidgetDayCell">
+
+            <ImageView
+                android:id="@+id/day2_icon"
+                style="@style/WidgetDayIcon"
+                android:contentDescription="@null" />
+
+            <LinearLayout style="@style/WidgetDayText">
+
+                <TextView
+                    android:id="@+id/header_day_after"
+                    style="@style/WidgetHeader"
+                    android:text="@string/header_day_after" />
+
+                <TextView
+                    android:id="@+id/day2_temps"
+                    style="@style/WidgetDayTemps" />
+
+                <TextView
+                    android:id="@+id/day2_rain"
+                    style="@style/WidgetDayRain" />
+            </LinearLayout>
+        </LinearLayout>
     </LinearLayout>
 
-    <TextView
-        android:id="@+id/widget_time"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|end"
-        android:fontFamily="monospace"
-        android:padding="8dp"
-        android:text="@string/placeholder_time"
-        android:textColor="#99FFFFFF"
-        android:textSize="12sp" />
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="2">
 
-</FrameLayout>
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_gravity="center_vertical"
+            android:background="@color/widget_divider" />
+    </FrameLayout>
+
+    <!-- Row 3: date, location, last update -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/date"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="start"
+            android:maxLines="1"
+            android:text="@string/placeholder_forecast"
+            android:textColor="@color/widget_text"
+            android:textSize="@dimen/text_date" />
+
+        <TextView
+            android:id="@+id/location_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="@string/loading_location"
+            android:textColor="@color/widget_text_secondary"
+            android:textSize="@dimen/text_location"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/widget_time"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="monospace"
+            android:gravity="end"
+            android:maxLines="1"
+            android:text="@string/placeholder_time"
+            android:textColor="@color/widget_text_muted"
+            android:textSize="@dimen/text_updated" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Small all-caps label above a block: NOW, 14:00, TOMORROW -->
+    <style name="WidgetHeader">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:letterSpacing">0.04</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/widget_text_secondary</item>
+        <item name="android:textSize">@dimen/text_header</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Rain, humidity and dew point under the current temperature -->
+    <style name="WidgetDetail">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/widget_text_secondary</item>
+        <item name="android:textSize">@dimen/text_detail</item>
+    </style>
+
+    <!-- +2h / +4h / +8h -->
+    <style name="WidgetHourColumn">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">12dp</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="WidgetHourTemp">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:text">@string/placeholder_temp</item>
+        <item name="android:textColor">@color/widget_text</item>
+        <item name="android:textSize">@dimen/text_temp_hour</item>
+    </style>
+
+    <!-- Icons are vectors drawn at 70dp; maxWidth/maxHeight shrink them (rescaled in WidgetUpdater) -->
+    <style name="WidgetHourIcon">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:adjustViewBounds">true</item>
+        <item name="android:maxHeight">@dimen/icon_hour</item>
+        <item name="android:maxWidth">@dimen/icon_hour</item>
+    </style>
+
+    <style name="WidgetHourRain">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:text">@string/placeholder_rain</item>
+        <item name="android:textColor">@color/widget_text_secondary</item>
+        <item name="android:textSize">@dimen/text_detail</item>
+    </style>
+
+    <!-- Tomorrow / day after: icon beside the text -->
+    <style name="WidgetDayCell">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+
+    <style name="WidgetDayIcon">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:adjustViewBounds">true</item>
+        <item name="android:maxHeight">@dimen/icon_day</item>
+        <item name="android:maxWidth">@dimen/icon_day</item>
+    </style>
+
+    <style name="WidgetDayText">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">12dp</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="WidgetDayTemps">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:text">@string/placeholder_forecast</item>
+        <item name="android:textColor">@color/widget_text</item>
+        <item name="android:textSize">@dimen/text_temp_day</item>
+    </style>
+
+    <style name="WidgetDayRain">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:text">@string/placeholder_rain</item>
+        <item name="android:textColor">@color/widget_text_secondary</item>
+        <item name="android:textSize">@dimen/text_rain_day</item>
+    </style>
+</resources>

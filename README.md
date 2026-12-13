@@ -1,10 +1,10 @@
 # Temp Widget
 
-A temperature widget for Android devices, specifically designed for Amazon Fire tablets. The widget displays current temperature in both Celsius and Fahrenheit using location-based weather data.
+A temperature widget for Android devices, specifically designed for Amazon Fire tablets. The widget displays current temperature in Celsius, and shows forecast for the next few hours. Earlier version showed both °F and °C.
 
 ## Features
 
-- **Dual Temperature Display**: Shows current temperature in both Celsius and Fahrenheit
+- **Current conditions and forecast**: Current temperature in Celsius with rain chance, humidity and dew point; forecasts for +2h, +4h and +8h; and tomorrow and the day after
 - **AppWidgetProvider**: `TempWidgetProvider` - Core widget functionality
 - **Weather API**: Modular design with `WeatherApi` interface
 - **Location Services**: Native Android LocationManager (no Google Play Services)

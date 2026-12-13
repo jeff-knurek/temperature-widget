@@ -9,17 +9,24 @@ data class WeatherData(
     val dewPoint: Double,            // Dew point in Fahrenheit
     val rainChanceNext3h: Int = -1,  // % chance of rain in next 3 hours
     val locationName: String = "Unknown Location",
-    // Next two days (Dark Sky / Pirate Weather style)
-    val day1HighF: Double = Double.NaN,
-    val day1LowF: Double = Double.NaN,
-    val day1PrecipPct: Int = -1,
-    val day1Icon: String = "",
-    val day1Weekday: String = "",
-    val day2HighF: Double = Double.NaN,
-    val day2LowF: Double = Double.NaN,
-    val day2PrecipPct: Int = -1,
-    val day2Icon: String = "",
-    val day2Weekday: String = ""
+    val hours: List<HourForecast> = emptyList(),  // +2h, +4h, +8h (may be shorter if the API sent less)
+    val days: List<DayForecast> = emptyList()     // tomorrow, day after (may be shorter)
+)
+
+/** One hour of the forecast. Temperatures are Fahrenheit; -1 / NaN mean missing. */
+data class HourForecast(
+    val time: Long,           // Unix seconds, start of the hour
+    val temperatureF: Double,
+    val precipPct: Int,
+    val icon: String          // Pirate Weather icon name
+)
+
+/** One day of the forecast. Temperatures are Fahrenheit; -1 / NaN mean missing. */
+data class DayForecast(
+    val highF: Double,
+    val lowF: Double,
+    val precipPct: Int,
+    val icon: String          // Pirate Weather icon name
 )
 
 /**
