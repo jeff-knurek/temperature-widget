@@ -8,14 +8,18 @@ Single-module Android home-screen widget (Kotlin, package `com.tempwidget`) that
 
 ## Build & run
 
-- The repo has **no `gradlew` script**, only `gradle/wrapper/gradle-wrapper.properties` (Gradle 8.14.2), and `gradle` is not on PATH. Builds are normally done from Android Studio. To build from the CLI, first generate the wrapper (`gradle wrapper` with a local Gradle install), then e.g. `./gradlew :app:assembleDebug`.
+- Builds are normally done from Android Studio. From the CLI use the wrapper (Gradle 9.9.4) with JDK 17 or newer: `./gradlew :app:assembleDebug` / `:app:assembleRelease`, and `./gradlew :app:lintDebug` for lint (it currently reports a few errors that are already in the code).
+- **AGP is pinned to the newest version the installed Android Studio can sync** (Studio 2025.3 supports up to AGP 9.2.1). Updating AGP past that requires updating Android Studio first.
 - **API key is required**: set `pirate_weather_api_key=...` in `~/.gradle/gradle.properties` (or export `PIRATE_WEATHER_API_KEY`). `app/build.gradle` injects it as `BuildConfig.PIRATE_WEATHER_API_KEY`; without it the build succeeds but every request fails. Never put the real key in the repo's `gradle.properties`.
-- There are **no tests** (`app/src/test` and `androidTest` do not exist) and no lint/format config beyond `kotlin.code.style=official`.
+- There are **no tests** (`app/src/test` and `androidTest` do not exist). Lint config is limited to disabling `ExpiredTargetSdkVersion` (the app is sideloaded, not on Google Play), plus `kotlin.code.style=official`.
 - Deploying to the Fire tablet (from README): build an APK (Build > Generate App Bundles > Generate APK), serve it with `python3 -m http.server 808` from the APK's folder, download and install it in the tablet's browser, then add the widget via Nova Launcher.
 
 ## SDK constraints
 
-- `minSdk 22`, `targetSdk 28`, Java/JVM target 1.8. Any API ≥ 23 must be guarded. See the `java.time` try/catch fallback in `WidgetUpdater.kt` for the existing pattern.
+- The target tablet is a 9th-gen Fire 7 on Fire OS 7 (Android 9, API 28). `minSdk 24` is the floor set by the current AndroidX libraries. `targetSdk 28` is deliberate, so keep it unless asked. `compileSdk 37`, Java/JVM target 17.
+- APIs above 24 must still be guarded. See the `java.time` try/catch fallback in `WidgetUpdater.kt` for the existing pattern.
+- AGP 9 compiles Kotlin itself (built-in Kotlin, currently 2.2.x). Don't re-add the `org.jetbrains.kotlin.android` plugin or a `kotlinOptions {}` block. The Kotlin JVM target follows `compileOptions`.
+- Before raising `minSdk` or bumping AndroidX libraries, check each library's own `minSdk`. Newer releases keep raising it.
 - `app/build.gradle` is **Groovy**, while the root `build.gradle.kts` and `settings.gradle.kts` are Kotlin DSL.
 
 ## Architecture

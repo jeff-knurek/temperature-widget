@@ -1,6 +1,5 @@
 plugins {
     id 'com.android.application'
-    id 'org.jetbrains.kotlin.android'
 }
 
 def pirateWeatherApiKey = (project.findProperty("pirate_weather_api_key") ?: System.getenv("PIRATE_WEATHER_API_KEY") ?: "")
@@ -13,11 +12,11 @@ defaultLocationName = defaultLocationName.replace('\\', '\\\\').replace('"', '\\
 
 android {
     namespace = 'com.tempwidget'
-    compileSdk = 35
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.tempwidget"
-        minSdk = 22  // Fire 7 (2017+) tablets - supports all generations
+        minSdk = 24  // Fire OS 7+ (Android 9) is the target; 24 is the floor for the current AndroidX libraries
         targetSdk = 28  // Broad Fire tablet compatibility (API 28)
         versionCode = 1
         versionName = "1.0"
@@ -38,24 +37,25 @@ android {
         }
     }
 
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
+    lint {
+        // Sideloaded onto Fire tablets, never published to Google Play, so Play's target-API floor doesn't apply
+        disable 'ExpiredTargetSdkVersion'
     }
 
-    kotlinOptions {
-        jvmTarget = '1.8'
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 }
 
 dependencies {
-    implementation 'androidx.core:core-ktx:1.15.0'
-    implementation 'androidx.appcompat:appcompat:1.7.0'
-    implementation 'com.google.android.material:material:1.12.0'
-    implementation 'androidx.work:work-runtime-ktx:2.10.0'
+    implementation 'androidx.core:core-ktx:1.19.1'
+    implementation 'androidx.appcompat:appcompat:1.8.0'
+    implementation 'com.google.android.material:material:1.14.0'
+    implementation 'androidx.work:work-runtime-ktx:2.12.0'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0'
 
-    // Network dependencies for weather API
-    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
-    implementation 'org.json:json:20240303'
-    implementation 'com.google.android.gms:play-services-location:21.0.1'
+    // Network dependencies for weather API (org.json is part of Android itself)
+    implementation 'com.squareup.okhttp3:okhttp:5.5.1'
+    implementation 'com.google.android.gms:play-services-location:21.4.0'
 }
