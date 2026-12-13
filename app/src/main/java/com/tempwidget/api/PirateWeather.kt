@@ -12,7 +12,10 @@ import org.json.JSONObject
 import java.util.concurrent.TimeUnit
 import android.util.Log
 import com.tempwidget.BuildConfig
+import java.util.Locale
 import kotlin.math.roundToInt
+import java.util.Date
+import java.text.SimpleDateFormat
 
 /**
  * Pirate-Weather weather API implementation
@@ -88,32 +91,42 @@ class PirateWeatherApi(private val context: Context) : WeatherApi {
             var day2LowF = Double.NaN
             var day2PrecipPct = -1
             var day2Icon = ""
-            try {
-                val dailyArray = jsonObject.optJSONObject("daily")?.optJSONArray("data")
-                if (dailyArray != null) {
-                    if (dailyArray.length() > 1) {
-                        val d1 = dailyArray.optJSONObject(1)
-                        if (d1 != null) {
-                            day1HighF = d1.optDouble("temperatureHigh", Double.NaN)
-                            day1LowF = d1.optDouble("temperatureLow", Double.NaN)
-                            val p1 = d1.optDouble("precipProbability", Double.NaN)
-                            day1PrecipPct = if (p1.isNaN()) -1 else (p1 * 100).roundToInt()
-                            day1Icon = d1.optString("icon", "")
-                        }
-                    }
-                    if (dailyArray.length() > 2) {
-                        val d2 = dailyArray.optJSONObject(2)
-                        if (d2 != null) {
-                            day2HighF = d2.optDouble("temperatureHigh", Double.NaN)
-                            day2LowF = d2.optDouble("temperatureLow", Double.NaN)
-                            val p2 = d2.optDouble("precipProbability", Double.NaN)
-                            day2PrecipPct = if (p2.isNaN()) -1 else (p2 * 100).roundToInt()
-                            day2Icon = d2.optString("icon", "")
+            var day1Weekday = ""
+            var day2Weekday = ""
+
+            val daily = jsonObject.optJSONObject("daily")
+            val dailyArray = daily?.optJSONArray("data")
+            if (dailyArray != null) {
+                if (dailyArray.length() > 1) {
+                    val d1 = dailyArray.optJSONObject(1)
+                    if (d1 != null) {
+                        day1HighF = d1.optDouble("temperatureHigh", Double.NaN)
+                        day1LowF = d1.optDouble("temperatureLow", Double.NaN)
+                        val p1 = d1.optDouble("precipProbability", Double.NaN)
+                        day1PrecipPct = if (p1.isNaN()) -1 else (p1 * 100).roundToInt()
+                        day1Icon = d1.optString("icon", "")
+                        val t1 = d1.optLong("time", 0L)
+                        if (t1 > 0L) {
+                            val sdf = SimpleDateFormat("EEEE", Locale.getDefault())
+                            day1Weekday = sdf.format(Date(t1 * 1000L))
                         }
                     }
                 }
-            } catch (_: Throwable) {
-                // keep defaults
+                if (dailyArray.length() > 2) {
+                    val d2 = dailyArray.optJSONObject(2)
+                    if (d2 != null) {
+                        day2HighF = d2.optDouble("temperatureHigh", Double.NaN)
+                        day2LowF = d2.optDouble("temperatureLow", Double.NaN)
+                        val p2 = d2.optDouble("precipProbability", Double.NaN)
+                        day2PrecipPct = if (p2.isNaN()) -1 else (p2 * 100).roundToInt()
+                        day2Icon = d2.optString("icon", "")
+                        val t2 = d2.optLong("time", 0L)
+                        if (t2 > 0L) {
+                            val sdf = SimpleDateFormat("EEEE", Locale.getDefault())
+                            day2Weekday = sdf.format(Date(t2 * 1000L))
+                        }
+                    }
+                }
             }
 
             val weatherData = WeatherData(
@@ -125,10 +138,12 @@ class PirateWeatherApi(private val context: Context) : WeatherApi {
                 day1LowF = day1LowF,
                 day1PrecipPct = day1PrecipPct,
                 day1Icon = day1Icon,
+                day1Weekday = day1Weekday,
                 day2HighF = day2HighF,
                 day2LowF = day2LowF,
                 day2PrecipPct = day2PrecipPct,
-                day2Icon = day2Icon
+                day2Icon = day2Icon,
+                day2Weekday = day2Weekday
             )
             WeatherResult.Success(weatherData)
         } catch (e: Exception) {
