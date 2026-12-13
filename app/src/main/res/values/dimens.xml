@@ -5,9 +5,4 @@
     <!-- want it to be 9 x 6 -->
     <dimen name="widget_min_width">350dp</dimen>
     <dimen name="widget_min_height">140dp</dimen>
-
-    <!-- Text sizes for different elements -->
-    <dimen name="temp_text_size">48sp</dimen>
-    <dimen name="location_text_size">16sp</dimen>
-    <dimen name="detail_text_size">12sp</dimen>
 </resources>

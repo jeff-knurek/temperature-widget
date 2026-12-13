@@ -1,23 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Temp Widget</string>
-    <string name="widget_name">Temperature Widget</string>
-    <string name="widget_description">Shows current temperature in both Celsius and Fahrenheit</string>
 
-    <!-- Permission messages -->
+    <!-- Setup screen -->
+    <string name="main_description">Weather widget for your home screen.</string>
+    <string name="main_instructions">To get started:\n\n1. Grant location permissions\n2. Long press on your home screen\n3. Add the Temp Widget</string>
+
+    <!-- Widget status messages -->
+    <string name="loading_location">Getting location…</string>
     <string name="permission_required">Location permission required</string>
-    <string name="location_disabled">Location services disabled</string>
 
-    <!-- Error messages -->
-    <string name="weather_error">Weather data unavailable</string>
-    <string name="location_error">Location unavailable</string>
-    <string name="network_error">Network error</string>
+    <!-- Widget labels -->
+    <string name="header_tomorrow">Tomorrow</string>
+    <string name="header_day_after">Day after</string>
+    <string name="icon_tomorrow_description">Tomorrow icon</string>
+    <string name="icon_day_after_description">Day after icon</string>
 
-    <!-- Loading messages -->
-    <string name="loading_weather">Loading weather...</string>
-    <string name="loading_location">Getting location...</string>
-
-    <!-- Default values -->
-    <string name="default_temperature">--°</string>
-    <string name="default_location">Unknown Location</string>
+    <!-- Widget placeholders, shown until the first update -->
+    <string name="placeholder_temp_celsius" translatable="false">--°C</string>
+    <string name="placeholder_temp_fahrenheit" translatable="false">--°F</string>
+    <string name="placeholder_rain_chance" tools:ignore="TypographyDashes">Rain (3h): --%</string>
+    <string name="placeholder_humidity" tools:ignore="TypographyDashes">Humidity: --%</string>
+    <string name="placeholder_dew_point" tools:ignore="TypographyDashes">Dew: --°</string>
+    <string name="placeholder_forecast" translatable="false">--</string>
+    <string name="placeholder_time" translatable="false">--:--</string>
 </resources>

@@ -15,6 +15,9 @@ import kotlinx.coroutines.withContext
 import android.util.Log
 import kotlin.math.roundToInt
 import android.util.TypedValue
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 /**
  * Shared logic to update all main widget instances with latest weather/location
@@ -31,7 +34,6 @@ suspend fun updateAllMainWidgets(context: Context) = withContext(Dispatchers.IO)
         val views = RemoteViews(context.packageName, R.layout.widget_layout)
         val options = appWidgetManager.getAppWidgetOptions(appWidgetId)
         val minWidth = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH)
-        val minHeight = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT)
         // Calculate scaling factor based on width (minWidth is in dp)
         val scale = (minWidth / 200f).coerceIn(1f, 2.5f)
         // Temp text size: scale between 48sp and 130sp
@@ -70,13 +72,13 @@ suspend fun updateAllMainWidgets(context: Context) = withContext(Dispatchers.IO)
         views.setTextViewTextSize(R.id.tomorrow_content, TypedValue.COMPLEX_UNIT_SP, tomorrowSize)
         views.setTextViewTextSize(R.id.day_after_content, TypedValue.COMPLEX_UNIT_SP, tomorrowSize)
         // Show loading state
-        views.setTextViewText(R.id.location_name, "Getting location...")
+        views.setTextViewText(R.id.location_name, context.getString(R.string.loading_location))
         appWidgetManager.updateAppWidget(appWidgetId, views)
 
         if (!locationManager.hasLocationPermission()) {
             views.setTextViewText(R.id.temp_celsius, "No")
             views.setTextViewText(R.id.temp_fahrenheit, "Permission")
-            views.setTextViewText(R.id.location_name, "Location permission required")
+            views.setTextViewText(R.id.location_name, context.getString(R.string.permission_required))
             appWidgetManager.updateAppWidget(appWidgetId, views)
             return@forEach
         }
@@ -132,28 +134,22 @@ suspend fun updateAllMainWidgets(context: Context) = withContext(Dispatchers.IO)
                         views.setTextViewText(R.id.tomorrow_content, day1Text)
                         views.setTextViewText(R.id.day_after_content, day2Text)
                         // Set icons if available
-                        val icon1 = resolveIconResource(context, weatherData.day1Icon)
+                        val icon1 = resolveIconResource(weatherData.day1Icon)
                         if (icon1 != 0) {
                             views.setImageViewResource(R.id.icon_tomorrow, icon1)
                             views.setViewVisibility(R.id.icon_tomorrow, android.view.View.VISIBLE)
                         } else {
                             views.setViewVisibility(R.id.icon_tomorrow, android.view.View.GONE)
                         }
-                        val icon2 = resolveIconResource(context, weatherData.day2Icon)
+                        val icon2 = resolveIconResource(weatherData.day2Icon)
                         if (icon2 != 0) {
                             views.setImageViewResource(R.id.icon_day_after, icon2)
                             views.setViewVisibility(R.id.icon_day_after, android.view.View.VISIBLE)
                         } else {
                             views.setViewVisibility(R.id.icon_day_after, android.view.View.GONE)
                         }
-                        // Set local time in bottom right
-                        val localTime = try {
-                            java.time.LocalTime.now().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"))
-                        } catch (e: Throwable) {
-                            // Fallback for pre-API 26
-                            val cal = java.util.Calendar.getInstance()
-                            String.format("%02d:%02d", cal.get(java.util.Calendar.HOUR_OF_DAY), cal.get(java.util.Calendar.MINUTE))
-                        }
+                        // Set local time in bottom right (SimpleDateFormat works on every API level, unlike java.time)
+                        val localTime = SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date())
                         views.setTextViewText(R.id.widget_time, "Updated: $localTime")
                     }
                     is WeatherResult.Error -> {
@@ -182,9 +178,20 @@ private fun formatDailyContent(highF: Double, lowF: Double, precipPct: Int): Str
     return "$hi/$lo°F\nRain: $precip"
 }
 
-private fun resolveIconResource(context: Context, apiIcon: String): Int {
-    if (apiIcon.isBlank()) return 0
-    val base = apiIcon.replace("-", "_")
-    // Expect ic_ prefix in filename: ic_clear_day
-    return context.resources.getIdentifier("ic_" + base, "drawable", context.packageName)
+/** Maps a Pirate Weather icon name to its drawable, or 0 if there is none. */
+private fun resolveIconResource(apiIcon: String): Int = when (apiIcon) {
+    "clear-day" -> R.drawable.ic_clear_day
+    "clear-night" -> R.drawable.ic_clear_night
+    "cloudy" -> R.drawable.ic_cloudy
+    "fog" -> R.drawable.ic_fog
+    "hail" -> R.drawable.ic_hail
+    "partly-cloudy-day" -> R.drawable.ic_partly_cloudy_day
+    "partly-cloudy-night" -> R.drawable.ic_partly_cloudy_night
+    "rain" -> R.drawable.ic_rain
+    "sleet" -> R.drawable.ic_sleet
+    "snow" -> R.drawable.ic_snow
+    "thunderstorm" -> R.drawable.ic_thunderstorm
+    "tornado" -> R.drawable.ic_tornado
+    "wind" -> R.drawable.ic_wind
+    else -> 0
 }

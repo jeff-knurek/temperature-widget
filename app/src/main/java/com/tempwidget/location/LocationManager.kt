@@ -14,7 +14,6 @@ import com.tempwidget.data.Location
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.util.Locale
-import kotlin.coroutines.resume
 import android.util.Log
 
 /**
@@ -46,6 +45,10 @@ class LocationManager(private val context: Context) {
                 }
                 val location = try {
                     Tasks.await(fusedLocationClient.lastLocation)
+                } catch (e: SecurityException) {
+                    // Permission revoked between the check above and this call
+                    Log.e("LocationManager", "Location permission denied: ${e.message}")
+                    null
                 } catch (e: Exception) {
                     Log.e("LocationManager", "Error getting last location: ${e.message}")
                     null
@@ -96,10 +99,5 @@ class LocationManager(private val context: Context) {
                 "Unknown Location"
             }
         }
-    }
-
-    fun isLocationEnabled(): Boolean {
-        // FusedLocationProviderClient does not expose provider state, so always return true
-        return true
     }
 }

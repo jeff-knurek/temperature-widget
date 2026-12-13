@@ -8,7 +8,7 @@ Single-module Android home-screen widget (Kotlin, package `com.tempwidget`) that
 
 ## Build & run
 
-- Builds are normally done from Android Studio. From the CLI use the wrapper (Gradle 9.9.4) with JDK 17 or newer: `./gradlew :app:assembleDebug` / `:app:assembleRelease`, and `./gradlew :app:lintDebug` for lint (it currently reports a few errors that are already in the code).
+- Builds are normally done from Android Studio. From the CLI use the wrapper (Gradle 9.9.4) with JDK 17 or newer: `./gradlew :app:assembleDebug` / `:app:assembleRelease`, and `./gradlew :app:lintDebug` for lint (currently clean, so keep it that way).
 - **AGP is pinned to the newest version the installed Android Studio can sync** (Studio 2025.3 supports up to AGP 9.2.1). Updating AGP past that requires updating Android Studio first.
 - **API key is required**: set `pirate_weather_api_key=...` in `~/.gradle/gradle.properties` (or export `PIRATE_WEATHER_API_KEY`). `app/build.gradle` injects it as `BuildConfig.PIRATE_WEATHER_API_KEY`; without it the build succeeds but every request fails. Never put the real key in the repo's `gradle.properties`.
 - There are **no tests** (`app/src/test` and `androidTest` do not exist). Lint config is limited to disabling `ExpiredTargetSdkVersion` (the app is sideloaded, not on Google Play), plus `kotlin.code.style=official`.
@@ -17,7 +17,7 @@ Single-module Android home-screen widget (Kotlin, package `com.tempwidget`) that
 ## SDK constraints
 
 - The target tablet is a 9th-gen Fire 7 on Fire OS 7 (Android 9, API 28). `minSdk 24` is the floor set by the current AndroidX libraries. `targetSdk 28` is deliberate, so keep it unless asked. `compileSdk 37`, Java/JVM target 17.
-- APIs above 24 must still be guarded. See the `java.time` try/catch fallback in `WidgetUpdater.kt` for the existing pattern.
+- APIs above 24 must still be guarded with `Build.VERSION.SDK_INT` checks (lint's `NewApi` doesn't accept try/catch), or avoided. For example, `WidgetUpdater.kt` formats the time with `SimpleDateFormat` instead of `java.time` (API 26).
 - AGP 9 compiles Kotlin itself (built-in Kotlin, currently 2.2.x). Don't re-add the `org.jetbrains.kotlin.android` plugin or a `kotlinOptions {}` block. The Kotlin JVM target follows `compileOptions`.
 - Before raising `minSdk` or bumping AndroidX libraries, check each library's own `minSdk`. Newer releases keep raising it.
 - `app/build.gradle` is **Groovy**, while the root `build.gradle.kts` and `settings.gradle.kts` are Kotlin DSL.
@@ -36,7 +36,7 @@ Key conventions and gotchas:
 
 - **Units**: the request uses `units=us`, so all temps in `WeatherData` are °F. °C is derived with `TemperatureUtils.fahrenheitToCelsius`. Humidity is converted to 0–100 and probabilities to integer percent, with `-1`/`NaN` meaning "missing".
 - **Forecast days**: `day1*`/`day2*` are `daily.data[1]` and `[2]` (today is skipped).
-- **Icons**: Pirate Weather icon strings map to drawables by name. `partly-cloudy-day` becomes `ic_partly_cloudy_day` via `getIdentifier` in `resolveIconResource`. A new icon only needs a correctly named vector in `res/drawable/`. An unknown name hides the `ImageView`.
+- **Icons**: Pirate Weather icon strings map to drawables through an explicit `when` in `resolveIconResource` (e.g. `partly-cloudy-day` → `R.drawable.ic_partly_cloudy_day`). A new icon needs a vector in `res/drawable/` **and** a branch there. An unknown name hides the `ImageView`.
 - **API endpoint config** lives in `res/values/config.xml` (`weather_api_base_url`, `weather_api_params`) and is read by `PirateWeatherApi`. A new `WeatherApi` implementation needs its own values there.
 - `PirateWeatherApi` logs the full request URL, **including the API key**, at debug level.
 - Widget min size is in `res/values/dimens.xml` (`widget_min_width`/`height`). The refresh interval is `widget_update_interval_minutes` in `config.xml`.

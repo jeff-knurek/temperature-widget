@@ -10,12 +10,13 @@
         android:layout_width="80dp"
         android:layout_height="80dp"
         android:src="@mipmap/ic_launcher"
+        android:importantForAccessibility="no"
         android:layout_marginBottom="32dp" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Temp Widget"
+        android:text="@string/app_name"
         android:textSize="24sp"
         android:textStyle="bold"
         android:layout_marginBottom="16dp" />
@@ -23,7 +24,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Weather widget for your home screen."
+        android:text="@string/main_description"
         android:textSize="16sp"
         android:gravity="center"
         android:layout_marginBottom="32dp" />
@@ -31,7 +32,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="To get started:\n\n1. Grant location permissions\n2. Long press on your home screen\n3. Add the Temp Widget"
+        android:text="@string/main_instructions"
         android:textSize="14sp"
         android:gravity="center"
         android:lineSpacingExtra="4dp" />
