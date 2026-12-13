@@ -9,15 +9,17 @@ data class WeatherData(
     val dewPoint: Double,            // Dew point in Fahrenheit
     val rainChanceNext3h: Int = -1,  // % chance of rain in next 3 hours
     val locationName: String = "Unknown Location",
-    // Next two days (skip today) forecast data
+    // Next two days (Dark Sky / Pirate Weather style)
     val day1HighF: Double = Double.NaN,
     val day1LowF: Double = Double.NaN,
     val day1PrecipPct: Int = -1,
     val day1Icon: String = "",
+    val day1Weekday: String = "",
     val day2HighF: Double = Double.NaN,
     val day2LowF: Double = Double.NaN,
     val day2PrecipPct: Int = -1,
-    val day2Icon: String = ""
+    val day2Icon: String = "",
+    val day2Weekday: String = ""
 )
 
 /**
