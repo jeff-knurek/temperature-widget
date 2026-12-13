@@ -8,7 +8,7 @@ A temperature widget for Android devices, specifically designed for Amazon Fire 
 - **AppWidgetProvider**: `TempWidgetProvider` - Core widget functionality
 - **Weather API**: Modular design with `WeatherApi` interface
 - **Location Services**: Native Android LocationManager (no Google Play Services)
-    - `this isn't quite working yet`
+    - `this isn't quite working yet` _(so the values are kept in `~/.gradle/gradle.properties`)_
 - **Background Updates**: WorkManager for reliable background updates
 
 ### Current Weather Service
@@ -22,7 +22,7 @@ A temperature widget for Android devices, specifically designed for Amazon Fire 
 ## Development Setup
 
 1. **Open in Android Studio**
-2. cp `gradle.properties` to `~/.gradle/gradle.properties` and set the `pirate_weather_api_key` in that file
+2. cp `gradle.properties` to `~/.gradle/gradle.properties` and set the `pirate_weather_api_key`, `default_latitude`, `default_longitude` and `default_location_name` in that file
 2. **Build and run** on an emulator or device
 3. **Add widget** to home screen through long-press menu
 

@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.location.Geocoder
 import androidx.core.content.ContextCompat
+import com.tempwidget.BuildConfig
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.tasks.Tasks
@@ -58,13 +59,15 @@ class LocationManager(private val context: Context) {
                             name = locationName
                         )
                     )
+                } else if (BuildConfig.DEFAULT_LATITUDE.isNaN() || BuildConfig.DEFAULT_LONGITUDE.isNaN()) {
+                    LocationResult.Error("No location and no default_latitude/default_longitude configured")
                 } else {
-                    // fallback to default coordinates
+                    // fallback to default coordinates from gradle properties
                     LocationResult.Success(
                         Location(
-                            latitude = 59.32,
-                            longitude = 18.02,
-                            name = "SE (default)"
+                            latitude = BuildConfig.DEFAULT_LATITUDE,
+                            longitude = BuildConfig.DEFAULT_LONGITUDE,
+                            name = BuildConfig.DEFAULT_LOCATION_NAME
                         )
                     )
                 }
