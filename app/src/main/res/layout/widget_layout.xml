@@ -8,6 +8,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@drawable/widget_background"
+        android:baselineAligned="false"
         android:orientation="horizontal"
         android:padding="16dp">
 
@@ -26,7 +27,7 @@
                 android:layout_gravity="center_horizontal"
                 android:layout_marginBottom="8dp"
                 android:gravity="center"
-                android:text="Getting location..."
+                android:text="@string/loading_location"
                 android:textColor="#CCFFFF"
                 android:textSize="15sp"
                 android:textStyle="bold" />
@@ -37,7 +38,7 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif-light"
                 android:gravity="center"
-                android:text="--°C"
+                android:text="@string/placeholder_temp_celsius"
                 android:textColor="#FFFFFF"
                 android:textSize="27sp"
                 android:textStyle="bold" />
@@ -46,7 +47,7 @@
                 android:id="@+id/rain_chance"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Rain (3h): --%"
+                android:text="@string/placeholder_rain_chance"
                 android:textColor="#CCFFFF"
                 android:textSize="14sp" />
 
@@ -54,7 +55,7 @@
                 android:id="@+id/humidity"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Humidity: --%"
+                android:text="@string/placeholder_humidity"
                 android:textColor="#CCFFFF"
                 android:textSize="14sp" />
 
@@ -62,7 +63,7 @@
                 android:id="@+id/dew_point"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Dew: --°"
+                android:text="@string/placeholder_dew_point"
                 android:textColor="#CCFFFF"
                 android:textSize="14sp" />
 
@@ -82,7 +83,7 @@
                 android:layout_gravity="end"
                 android:fontFamily="sans-serif-light"
                 android:gravity="end"
-                android:text="--°F"
+                android:text="@string/placeholder_temp_fahrenheit"
                 android:textColor="#FFFFFF"
                 android:textSize="32sp"
                 android:textStyle="bold" />
@@ -91,6 +92,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:baselineAligned="false"
                 android:orientation="horizontal"
                 android:weightSum="2"
                 android:gravity="end">
@@ -107,7 +109,7 @@
                         android:id="@+id/header_tomorrow"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Tomorrow"
+                        android:text="@string/header_tomorrow"
                         android:textStyle="bold"
                         android:textColor="#CCFFFF"
                         android:textSize="14sp"
@@ -119,13 +121,13 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="end"
-                        android:contentDescription="Tomorrow icon" />
+                        android:contentDescription="@string/icon_tomorrow_description" />
 
                     <TextView
                         android:id="@+id/tomorrow_content"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="--"
+                        android:text="@string/placeholder_forecast"
                         android:textColor="#FFFFFF"
                         android:textSize="14sp"
                         android:gravity="end"
@@ -144,7 +146,7 @@
                         android:id="@+id/header_day_after"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Day after"
+                        android:text="@string/header_day_after"
                         android:textStyle="bold"
                         android:textColor="#CCFFFF"
                         android:textSize="14sp"
@@ -156,13 +158,13 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="end"
-                        android:contentDescription="Day after icon" />
+                        android:contentDescription="@string/icon_day_after_description" />
 
                     <TextView
                         android:id="@+id/day_after_content"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="--"
+                        android:text="@string/placeholder_forecast"
                         android:textColor="#FFFFFF"
                         android:textSize="14sp"
                         android:gravity="end"
@@ -180,7 +182,7 @@
         android:layout_gravity="bottom|end"
         android:fontFamily="monospace"
         android:padding="8dp"
-        android:text="--:--"
+        android:text="@string/placeholder_time"
         android:textColor="#99FFFFFF"
         android:textSize="12sp" />
 
